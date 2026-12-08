@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="Lakshya Jadon — Software Developer building thoughtful full-stack web experiences with MERN, Java, DSA, cloud fundamentals, and open-source collaboration." />
+    <meta name="author" content="Lakshya Jadon" />
+    <meta name="keywords" content="Lakshya Jadon, Software Developer, Full-Stack Developer, MERN Stack, Java DSA, BCA LPU, Google Cloud, Open Source, Contract Web Developer" />
+    <meta name="theme-color" content="#0c110d" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f5f5ee" media="(prefers-color-scheme: light)" />
+    <meta name="color-scheme" content="dark light" />
+
+    <meta property="og:type" content="profile" />
+    <meta property="profile:first_name" content="Lakshya" />
+    <meta property="profile:last_name" content="Jadon" />
+    <meta property="og:title" content="Lakshya Jadon — Software Developer" />
+    <meta property="og:description" content="Full-stack web experiences, Java & DSA, Google Cloud labs, and open-source contributions." />
+    <meta property="og:image" content="og.png" />
+    <meta property="og:image:alt" content="Lakshya Jadon — Software Developer Portfolio" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Lakshya Jadon — Software Developer" />
+    <meta name="twitter:description" content="MERN Stack, Java & DSA, Google Cloud & Open Source. Open to contracts, internships, and entry-level SWE roles." />
+    <meta name="twitter:image" content="og.png" />
+
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="apple-touch-icon" href="favicon.svg" />
+    <link rel="manifest" href="site.webmanifest" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <title>Lakshya Jadon — Software Developer</title>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Lakshya Jadon",
+        "jobTitle": "Software Developer",
+        "url": "https://github.com/LakshyaJadon",
+        "email": "mailto:lakshyajadon1104@gmail.com",
+        "address": { "@type": "PostalAddress", "addressLocality": "Aligarh", "addressCountry": "IN" },
+        "alumniOf": { "@type": "CollegeOrUniversity", "name": "Lovely Professional University" },
+        "sameAs": [
+          "https://github.com/LakshyaJadon",
+          "https://www.linkedin.com/in/lakshya-jadon-517597279",
+          "https://www.instagram.com/lakshya_jadon_11/"
+        ]
+      }
+    </script>
+
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("lj-theme");
+          var theme = saved === "dark" || saved === "light" ? saved : "dark";
+          document.documentElement.classList.toggle("dark", theme === "dark");
+          document.documentElement.dataset.theme = theme;
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+    <noscript>
+      <div style="font-family:system-ui,sans-serif;max-width:560px;margin:64px auto;padding:24px;border:1px solid #2b3347;border-radius:16px;background:#111725;color:#f4f7ff;">
+        <h1 style="margin-top:0;">Lakshya Jadon — Software Developer</h1>
+        <p>Please enable JavaScript to view the interactive portfolio, or reach out via <a href="mailto:lakshyajadon1104@gmail.com" style="color:#8b7cff;">lakshyajadon1104@gmail.com</a>.</p>
+      </div>
+    </noscript>
+    <script>
+      if (window.location.protocol === "file:" && document.querySelector('script[src="/src/main.tsx"]')) {
+        setTimeout(function () {
+          var root = document.getElementById("root");
+          if (root && !root.hasChildNodes()) {
+            root.innerHTML = '<div style="font-family:system-ui,sans-serif;max-width:560px;margin:72px auto;padding:28px;border:1px solid #2b3347;border-radius:20px;background:#111725;color:#f4f7ff;line-height:1.6;">' +
+              '<p style="margin:0 0 8px;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:#8b7cff;font-weight:700;">Source Entry File</p>' +
+              '<h1 style="margin:0 0 12px;font-size:22px;">Open the built portfolio file instead</h1>' +
+              '<p style="margin:0 0 16px;color:#a5afc5;font-size:14px;">This root <code>index.html</code> is the Vite development entry. To view the standalone portfolio directly from your folder, open <strong>dist/index.html</strong>.</p>' +
+              '<a href="./dist/index.html" style="display:inline-block;padding:10px 18px;border-radius:12px;background:#8b7cff;color:#fff;text-decoration:none;font-weight:600;font-size:14px;">Open dist/index.html</a>' +
+              '</div>';
+          }
+        }, 120);
+      }
+    </script>
+  </body>
+</html>
