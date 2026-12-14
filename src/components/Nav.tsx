@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   Briefcase,
   Code2,
@@ -34,7 +34,7 @@ const bottomLinks = [
   { id: "about", href: "#about", label: "Overview", icon: User },
   { id: "skills", href: "#skills", label: "Skills", icon: Code2 },
   { id: "journey", href: "#journey", label: "Work", icon: Briefcase },
-  { id: "honors", href: "#honors", label: "Proof", icon: Trophy },
+  { id: "honors", href: "#honors", label: "Certs", icon: Trophy },
   { id: "contact", href: "#contact", label: "Contact", icon: Mail },
 ];
 
@@ -48,6 +48,7 @@ export default function Nav({
   const [scrolled, setScrolled] = useState(false);
   const [activeId, setActiveId] = useState("top");
   const [open, setOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const onScroll = () => {
@@ -81,18 +82,21 @@ export default function Nav({
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
+      if (event.key === "Escape" && open) {
+        setOpen(false);
+        menuButtonRef.current?.focus();
+      }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, []);
+  }, [open]);
 
   return (
     <>
       <header className="no-print fixed inset-x-0 top-0 z-40">
         <div className="h-[2px] w-full bg-transparent">
           <div
-            className="h-full bg-gradient-to-r from-[var(--coral)] via-[var(--iris)] to-[var(--sage)] shadow-[0_0_12px_var(--iris)] transition-[width] duration-150"
+            className="h-full bg-[var(--sage)] transition-[width] duration-150"
             style={{ width: `${progress}%` }}
           />
         </div>
@@ -174,13 +178,14 @@ export default function Nav({
               <button
                 type="button"
                 onClick={onOpenResume}
-                className="glow-button hidden items-center gap-1.5 rounded-xl px-3.5 py-2.5 text-[11px] font-bold text-white transition-transform duration-200 hover:-translate-y-0.5 sm:inline-flex"
+                className="primary-button hidden items-center gap-1.5 rounded-xl px-3.5 py-2.5 text-[11px] font-bold transition-transform duration-200 hover:-translate-y-0.5 sm:inline-flex"
               >
                 <FileText size={14} />
-                <span>ATS Resume</span>
+                <span>Résumé</span>
               </button>
 
               <button
+                ref={menuButtonRef}
                 type="button"
                 onClick={() => setOpen((value) => !value)}
                 aria-label={open ? "Close navigation menu" : "Open navigation menu"}
@@ -196,6 +201,8 @@ export default function Nav({
 
         <div
           id="mobile-drawer"
+          aria-hidden={!open}
+          inert={!open}
           className={cn(
             "overflow-hidden border-b border-[var(--border)] backdrop-blur-2xl transition-all duration-300 lg:hidden",
             open ? "max-h-[30rem] opacity-100" : "max-h-0 border-b-0 opacity-0"
@@ -207,7 +214,10 @@ export default function Nav({
               <li key={link.id}>
                 <a
                   href={link.href}
-                  onClick={() => setOpen(false)}
+                  onClick={() => {
+                    setOpen(false);
+                    menuButtonRef.current?.focus();
+                  }}
                   className={cn(
                     "flex items-center justify-between rounded-xl px-4 py-3 text-sm font-medium transition-colors",
                     activeId === link.id
@@ -225,6 +235,7 @@ export default function Nav({
                 type="button"
                 onClick={() => {
                   setOpen(false);
+                  menuButtonRef.current?.focus();
                   onOpenCommand();
                 }}
                 className="flex items-center justify-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--bg-subtle)] px-3 py-3 text-xs font-semibold text-[var(--sage)]"
@@ -235,11 +246,12 @@ export default function Nav({
                 type="button"
                 onClick={() => {
                   setOpen(false);
+                  menuButtonRef.current?.focus();
                   onOpenResume();
                 }}
-                className="flex items-center justify-center gap-2 rounded-xl bg-[var(--iris)] px-3 py-3 text-xs font-semibold text-white"
+                className="flex items-center justify-center gap-2 rounded-xl bg-[var(--sage)] px-3 py-3 text-xs font-semibold text-[var(--primary-button-text)]"
               >
-                <FileText size={14} /> ATS Resume
+                <FileText size={14} /> Résumé
               </button>
             </li>
           </ul>

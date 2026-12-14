@@ -16,10 +16,11 @@
   --border-strong: rgba(20, 31, 43, 0.21);
   --text-primary: #101820;
   --text-secondary: #40505b;
-  --text-muted: #71808a;
+  --text-muted: #5f6b73;
+  --primary-button-text: #fff;
   --coral: #ef6a78;
   --coral-soft: rgba(239, 106, 120, 0.12);
-  --sage: #57a657;
+  --sage: #3d7545;
   --sage-soft: rgba(87, 166, 87, 0.12);
   --iris: #6567d9;
   --iris-soft: rgba(101, 103, 217, 0.11);
@@ -28,7 +29,6 @@
   --cyan: #258e9b;
   --grid-line: rgba(20, 31, 43, 0.062);
   --shadow-card: 0 24px 70px -42px rgba(20, 31, 43, 0.48);
-  --shadow-glow: 0 18px 48px -20px rgba(87, 166, 87, 0.38);
   --nav-bg: rgba(241, 243, 236, 0.82);
 }
 
@@ -42,9 +42,10 @@ html.dark {
   --text-primary: #f4f6ff;
   --text-secondary: #c1c7d8;
   --text-muted: #858da3;
+  --primary-button-text: #172117;
   --coral: #ff7d91;
   --coral-soft: rgba(255, 125, 145, 0.13);
-  --sage: #a8ef72;
+  --sage: #91c879;
   --sage-soft: rgba(168, 239, 114, 0.115);
   --iris: #9aa2ff;
   --iris-soft: rgba(154, 162, 255, 0.125);
@@ -53,7 +54,6 @@ html.dark {
   --cyan: #70d8ca;
   --grid-line: rgba(223, 230, 255, 0.048);
   --shadow-card: 0 30px 85px -42px rgba(0, 0, 0, 0.94);
-  --shadow-glow: 0 18px 58px -22px rgba(168, 239, 114, 0.26);
   --nav-bg: rgba(9, 12, 20, 0.84);
 }
 
@@ -65,7 +65,7 @@ html {
 }
 
 body {
-  min-width: 320px;
+  min-width: 0;
   margin: 0;
   overflow-x: hidden;
   background:
@@ -246,29 +246,9 @@ img { max-width: 100%; }
     background-color 0.3s ease;
 }
 
-.surface-card::after {
-  content: "";
-  position: absolute;
-  right: 12px;
-  bottom: 12px;
-  width: 18px;
-  height: 18px;
-  pointer-events: none;
-  border-right: 1px solid color-mix(in srgb, var(--iris) 42%, transparent);
-  border-bottom: 1px solid color-mix(in srgb, var(--iris) 42%, transparent);
-  opacity: 0.55;
-  transition: width 0.35s ease, height 0.35s ease, opacity 0.35s ease;
-}
-
-.surface-card-hover:hover::after {
-  width: 28px;
-  height: 28px;
-  opacity: 0.9;
-}
-
 .surface-card-hover:hover {
-  border-color: color-mix(in srgb, var(--iris) 45%, var(--border));
-  box-shadow: var(--shadow-card), var(--shadow-glow);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-card);
 }
 
 .tilt-card {
@@ -289,34 +269,13 @@ img { max-width: 100%; }
 }
 
 .text-gradient-warm {
-  background: linear-gradient(110deg, var(--sage) 0%, var(--cyan) 42%, var(--amber) 72%, var(--coral) 100%);
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: gradient-shift 8s ease-in-out infinite alternate;
+  color: var(--sage);
 }
 
-.text-glow { text-shadow: 0 0 38px color-mix(in srgb, var(--iris) 34%, transparent); }
-
-.glow-button {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  background: linear-gradient(120deg, var(--sage), color-mix(in srgb, var(--sage) 74%, var(--cyan)) 58%, var(--cyan));
-  color: #172117;
-  box-shadow: 0 12px 35px -12px color-mix(in srgb, var(--sage) 72%, transparent);
+.primary-button {
+  background: var(--sage);
+  color: var(--primary-button-text);
 }
-.glow-button::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(120deg, transparent 20%, rgba(255,255,255,0.32), transparent 80%);
-  transform: translateX(-120%);
-  transition: transform 0.65s ease;
-}
-.glow-button:hover::before { transform: translateX(120%); }
 
 .aurora {
   position: absolute;
@@ -371,43 +330,16 @@ img { max-width: 100%; }
 }
 .animate-panel-enter { animation: panel-enter 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
 
-@keyframes gradient-shift {
-  from { background-position: 0% center; }
-  to { background-position: 100% center; }
-}
-
 @keyframes aurora-drift {
   0% { transform: translate3d(-3%, -2%, 0) scale(0.95); }
   100% { transform: translate3d(7%, 6%, 0) scale(1.12); }
 }
-
-@keyframes float-slow {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  50% { transform: translateY(-10px) rotate(0.3deg); }
-}
-.animate-float-slow { animation: float-slow 7s ease-in-out infinite; }
-
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-.animate-marquee { animation: marquee 32s linear infinite; }
-.animate-marquee:hover { animation-play-state: paused; }
 
 @keyframes pulse-soft {
   0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--sage) 55%, transparent); }
   70% { box-shadow: 0 0 0 9px transparent; }
 }
 .animate-pulse-soft { animation: pulse-soft 2.4s ease-out infinite; }
-
-@keyframes word-swap {
-  0% { opacity: 0; transform: translateY(70%); filter: blur(4px); }
-  100% { opacity: 1; transform: translateY(0); filter: blur(0); }
-}
-.animate-word-swap { animation: word-swap 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
-
-@keyframes spin-slow { to { transform: rotate(360deg); } }
-.animate-spin-slow { animation: spin-slow 24s linear infinite; }
 
 @keyframes scroll-bob {
   0%, 100% { transform: translateY(0); opacity: 0.45; }
@@ -445,19 +377,6 @@ img { max-width: 100%; }
   background-size: 28px 28px;
   mask-image: linear-gradient(145deg, black, transparent 78%);
 }
-.terminal-cursor {
-  display: inline-block;
-  width: 6px;
-  height: 1.05em;
-  margin-left: 4px;
-  vertical-align: -0.15em;
-  background: var(--sage);
-  animation: terminal-blink 1.1s steps(1) infinite;
-}
-@keyframes terminal-blink {
-  0%, 48% { opacity: 1; }
-  49%, 100% { opacity: 0; }
-}
 #top {
   background:
     radial-gradient(ellipse at 74% 44%, color-mix(in srgb, var(--sage-soft) 86%, transparent), transparent 34rem),
@@ -482,40 +401,9 @@ img { max-width: 100%; }
   mask-image: linear-gradient(to bottom, transparent 4%, black 22%, black 78%, transparent 96%);
 }
 #top .hero-scene > .surface-card {
-  border-color: color-mix(in srgb, var(--sage) 25%, var(--border));
-  box-shadow: 0 32px 100px -48px color-mix(in srgb, var(--sage) 28%, transparent), var(--shadow-card);
+  border-color: var(--border);
+  box-shadow: var(--shadow-card);
 }
-#top .orbit-ring {
-  border-color: color-mix(in srgb, var(--sage) 34%, transparent);
-}
-#top .orbit-dot {
-  background: var(--coral);
-  box-shadow: 0 0 20px var(--coral);
-}
-.orbit-ring {
-  position: absolute;
-  border: 1px solid color-mix(in srgb, var(--iris) 35%, transparent);
-  border-radius: 9999px;
-  box-shadow: inset 0 0 25px color-mix(in srgb, var(--iris) 8%, transparent);
-}
-.orbit-dot {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 10px;
-  height: 10px;
-  margin: -5px;
-  border-radius: 9999px;
-  background: var(--sage);
-  box-shadow: 0 0 20px var(--sage);
-  transform-origin: 0 0;
-  animation: orbit 12s linear infinite;
-}
-@keyframes orbit {
-  from { transform: rotate(0deg) translateX(150px) rotate(0deg); }
-  to { transform: rotate(360deg) translateX(150px) rotate(-360deg); }
-}
-
 .line-clamp-1 {
   overflow: hidden;
   display: -webkit-box;

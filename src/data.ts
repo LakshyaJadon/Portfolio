@@ -3,68 +3,31 @@ export const profile = {
   firstName: "Lakshya",
   lastName: "Jadon",
   title: "Software Developer",
-  headline: "MERN Developer · Java & DSA · Open-Source Contributor",
+  headline: "BCA Student · Web Development · Freelance Client Work",
   availability: "Available for Contracts, Internships & Entry-Level Roles",
   workPreference: "Remote · Hybrid · Relocation Open",
   email: "lakshyajadon1104@gmail.com",
   location: "Aligarh, India",
-  coords: { lat: 27.8974, lon: 78.088 },
-  timezone: "Asia/Kolkata",
   linkedin: "https://www.linkedin.com/in/lakshya-jadon-517597279",
   linkedinHandle: "lakshya-jadon-517597279",
   github: "https://github.com/LakshyaJadon",
   githubHandle: "LakshyaJadon",
-  instagram: "https://www.instagram.com/lakshya_jadon_11/",
-  instagramHandle: "lakshya_jadon_11",
   avatar: "https://avatars.githubusercontent.com/u/121488676?v=4",
-  bio: "BCA undergraduate at Lovely Professional University (8.0 CGPA) building MERN applications, practicing DSA in Java, and contributing across open-source and cloud communities.",
+  bio: "BCA student at Lovely Professional University building web apps and doing freelance digital work.",
+};
+
+export const education = {
+  school: "Lovely Professional University",
+  shortName: "LPU",
+  degree: "Bachelor of Computer Applications (BCA) — Computer Science",
+  cgpa: "8.0",
+  period: "Oct 2024 — Present",
+  place: "India",
+  coursework: ["C", "Java", "Data Structures & Algorithms", "Web Technologies", "DBMS"],
 };
 
 export const summary =
-  "BCA undergraduate and software developer combining 4+ years of independent client delivery with hands-on MERN development, Java & DSA foundations, and a growing record of open-source and cloud participation.";
-
-export const roles = [
-  "Full-Stack MERN Apps",
-  "Java & Data Structures",
-  "Contract Web Builds",
-  "Cloud Fundamentals (GCP)",
-  "Open-Source Collaboration",
-];
-
-export const recruiterStats = [
-  {
-    value: 8.0,
-    decimals: 1,
-    suffix: "",
-    label: "Current CGPA",
-    sub: "LPU · BCA Computer Science",
-    tone: "sage" as const,
-  },
-  {
-    value: 4,
-    decimals: 0,
-    suffix: "+ yrs",
-    label: "Client Delivery",
-    sub: "Freelance · 2020 — 2024",
-    tone: "coral" as const,
-  },
-  {
-    value: 9,
-    decimals: 0,
-    suffix: "",
-    label: "Verified Credentials",
-    sub: "DSA · Hackathons · OSS",
-    tone: "iris" as const,
-  },
-  {
-    value: 4,
-    decimals: 0,
-    suffix: "",
-    label: "Key Milestones",
-    sub: "GCP Arcade · OSCG · OSCC",
-    tone: "amber" as const,
-  },
-];
+  "I’m a BCA student building web apps. My freelance client work from 2021–2026 has included Excel sheets, presentations, graphic design, basic web pages, and related online services.";
 
 export type SkillGroup = {
   id: "web" | "languages" | "core" | "tools" | "professional";
@@ -120,9 +83,9 @@ export const skillGroups: SkillGroup[] = [
   {
     id: "professional",
     title: "Client & Team Delivery",
-    badge: "Contract Ready",
+    badge: "Freelance",
     tone: "coral",
-    blurb: "Communication and execution habits built across 4+ years of real client work.",
+    blurb: "Freelance client work from 2021–2026 across spreadsheets, presentations, design, and basic web pages.",
     items: [
       "Problem-Solving",
       "Leadership",
@@ -132,7 +95,6 @@ export const skillGroups: SkillGroup[] = [
     ],
   },
 ];
-
 export const mern = [
   { letter: "M", name: "MongoDB", role: "Database", tone: "sage" as const },
   { letter: "E", name: "Express", role: "API Layer", tone: "amber" as const },
@@ -167,27 +129,13 @@ export const experience: ExperienceItem[] = [
     role: "Independent Freelancer",
     org: "Self-Employed",
     place: "Aligarh, India",
-    period: "May 2020 — Aug 2024",
-    type: "Client Delivery · 4+ Years",
+    period: "2021 — 2026",
+    type: "Freelance Client Work",
     points: [
-      "Delivered structured documents, spreadsheet data analysis, and visual collateral using Microsoft Office (Word, Excel, PowerPoint) and graphic design tools.",
-      "Produced presentations, event posters, and social media graphics aligned to client briefs and brand guidelines.",
-      "Maintained high accuracy, on-time turnaround, and clear feedback loops across recurring client engagements.",
+      "Provided client services across Excel sheets, PowerPoint presentations, graphic design, basic web pages, and related online services.",
     ],
-    outcome:
-      "4+ years of independent client work built dependable requirement scoping, deadline ownership, and clear stakeholder communication.",
   },
 ];
-
-export const education = {
-  school: "Lovely Professional University",
-  shortName: "LPU",
-  degree: "Bachelor of Computer Applications (BCA) — Computer Science",
-  cgpa: "8.0",
-  period: "Oct 2024 — Present",
-  place: "India",
-  coursework: ["C", "Java", "Data Structures & Algorithms", "Web Technologies", "DBMS"],
-};
 
 export const tracks = [
   {
@@ -215,7 +163,7 @@ export const awards = [
     name: "OSCC-2026",
     date: "April 2026",
     tag: "Open Source",
-    note: "Completed open-source contribution challenge using structured pull-request workflows.",
+    note: "Participated in the open-source contribution challenge using structured pull-request workflows.",
   },
   {
     name: "Open Source Connect Global",
@@ -242,7 +190,6 @@ export type Certificate = {
   org: string;
   type: "Participation" | "Completion" | "Contributor";
   kind: "quiz" | "ai" | "med" | "road" | "oss" | "workshop" | "course";
-  via?: { label: string; url: string };
   date?: string;
   team?: string;
   certId?: string;
@@ -270,7 +217,6 @@ export const certificates: Certificate[] = [
     org: "Apna College · Shraddha Khapra",
     type: "Completion",
     kind: "course",
-    via: { label: "apnacollege.in", url: "https://apnacollege.in" },
     certId: "69352521c7aeea786f005e86",
     note: "Completed the full Alpha Data Structures & Algorithms curriculum in Java.",
   },
@@ -287,28 +233,24 @@ export const certificates: Certificate[] = [
     org: "NHAI + HOAI · Ministry of Road Transport & Highways",
     type: "Participation",
     kind: "road",
-    via: { label: "nhai.org", url: "https://nhai.org" },
   },
   {
     title: "9 to 5 Quiz",
     org: "International Management Institute (IMI), New Delhi",
     type: "Participation",
     kind: "quiz",
-    via: { label: "unstop.com", url: "https://unstop.com" },
   },
   {
     title: "CortexR — The AI Intelligence Quiz",
     org: "Redrhino Digital · Assessment Track",
     type: "Participation",
     kind: "ai",
-    via: { label: "unstop.com", url: "https://unstop.com" },
   },
   {
     title: "Nerds AI Quest 1.0",
     org: "Nerds Room",
     type: "Participation",
     kind: "ai",
-    via: { label: "unstop.com", url: "https://unstop.com" },
   },
   {
     title: "Nerds AI Quest 2.0",
@@ -316,17 +258,4 @@ export const certificates: Certificate[] = [
     type: "Participation",
     kind: "quiz",
   },
-];
-
-export const marqueeItems = [
-  "MERN Stack",
-  "Java & DSA",
-  "JavaScript ES6+",
-  "C Programming",
-  "Google Cloud Labs",
-  "Open Source",
-  "Git & GitHub",
-  "DBMS",
-  "Responsive UI",
-  "Technical Documentation",
 ];

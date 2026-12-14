@@ -41,13 +41,15 @@ export default function CommandPalette({
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
+  const paletteRef = useRef<HTMLDivElement>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
 
   const actions = useMemo<ActionItem[]>(
     () => [
       {
         id: "resume",
-        label: "Open ATS Resume & Save as PDF",
-        hint: "Contract & HR Ready",
+        label: "Open résumé",
+        hint: "Print or download",
         group: "Actions",
         run: () => {
           onClose();
@@ -126,7 +128,7 @@ export default function CommandPalette({
       },
       {
         id: "nav-contact",
-        label: "Go to Contact & Opportunity Brief",
+        label: "Go to Contact",
         hint: "#contact",
         group: "Navigate",
         run: () => {
@@ -171,9 +173,15 @@ export default function CommandPalette({
 
   useEffect(() => {
     if (open) {
+      previousFocusRef.current =
+        document.activeElement instanceof HTMLElement ? document.activeElement : null;
       setQuery("");
       setActiveIndex(0);
-      setTimeout(() => inputRef.current?.focus(), 20);
+      inputRef.current?.focus();
+      return () => {
+        previousFocusRef.current?.focus();
+        previousFocusRef.current = null;
+      };
     }
   }, [open]);
 
@@ -198,6 +206,21 @@ export default function CommandPalette({
       } else if (e.key === "Enter" && filtered[activeIndex]) {
         e.preventDefault();
         filtered[activeIndex].run();
+      } else if (e.key === "Tab") {
+        const focusable = paletteRef.current?.querySelectorAll<HTMLElement>(
+          'button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        );
+        if (!focusable?.length) return;
+
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
       }
     };
     window.addEventListener("keydown", onKey);
@@ -215,6 +238,7 @@ export default function CommandPalette({
       onClick={onClose}
     >
       <div
+        ref={paletteRef}
         className="animate-panel-enter w-full max-w-xl overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >

@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { Copy, Download, Printer, X } from "lucide-react";
 import {
   awards,
@@ -16,19 +16,71 @@ interface ResumeModalProps {
 }
 
 export default function ResumeModal({ open, onClose, onCopy }: ResumeModalProps) {
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
+  const onCloseRef = useRef(onClose);
+
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
+
   useEffect(() => {
     if (!open) return;
+
+    previousFocusRef.current =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    closeButtonRef.current?.focus();
+
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape") {
+        e.preventDefault();
+        onCloseRef.current();
+        return;
+      }
+
+      if (e.key !== "Tab") return;
+      const focusable = dialogRef.current?.querySelectorAll<HTMLElement>(
+        'button:not([disabled]), a[href], input:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      );
+      if (!focusable?.length) return;
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
     };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [open, onClose]);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      previousFocusRef.current?.focus();
+      previousFocusRef.current = null;
+    };
+  }, [open]);
 
   if (!open) return null;
 
   const atsSummary =
-    "Software Developer and BCA undergraduate (8.0 CGPA) combining 4+ years of independent client delivery with hands-on MERN stack development, Java and Data Structures & Algorithms, and cross-functional coordination experience. Demonstrated initiative through Google Cloud Arcade, open-source contribution, and technical hackathon participation.";
+    `Software Developer and BCA undergraduate (${education.cgpa} CGPA). My freelance client work from 2021–2026 included Excel sheets, PowerPoint presentations, graphic design, basic web pages, and related online services. I also build MERN applications and practice Java and Data Structures & Algorithms.`;
+
+  const careerHighlights = [
+    "Freelance client work from 2021–2026 across spreadsheets, presentations, graphic design, and basic web pages.",
+    `${education.cgpa}/10 CGPA in BCA Computer Science at Lovely Professional University.`,
+    "Open Source Connect Global 2026 contributor and OSCC-2026 challenge participant.",
+    "Google Cloud Arcade labs and completed Alpha DSA with Java curriculum.",
+  ];
+  const resumeCertificates = certificates.slice(0, 4);
+  const certificateDescription = (certificate: (typeof certificates)[number]) =>
+    `${certificate.org} (${[
+      certificate.type,
+      ...(certificate.date ? [certificate.date] : []),
+      ...(certificate.certId ? [`ID: ${certificate.certId}`] : []),
+    ].join(", ")})`;
 
   const plainAtsText = [
     `${profile.name.toUpperCase()}`,
@@ -39,10 +91,7 @@ export default function ResumeModal({ open, onClose, onCopy }: ResumeModalProps)
     atsSummary,
     "",
     "CAREER HIGHLIGHTS",
-    "* 4+ years of independent client delivery with documented responsibility for deadlines, feedback, and accurate execution.",
-    "* 8.0/10 CGPA in BCA Computer Science at Lovely Professional University.",
-    "* Contributor participation in Open Source Connect Global 2026 and completion of Open Source Connect Challenge 2026.",
-    "* Hands-on Google Cloud Arcade skill labs plus the Apna College Alpha DSA with Java curriculum.",
+    ...careerHighlights.map((highlight) => `* ${highlight}`),
     "",
     "CORE TECHNICAL SKILLS",
     ...skillGroups.map((g) => `- ${g.title}: ${g.items.join(", ")}`),
@@ -59,9 +108,9 @@ export default function ResumeModal({ open, onClose, onCopy }: ResumeModalProps)
     "",
     "PROGRAMS, OPEN SOURCE & CERTIFICATIONS",
     ...awards.map((a) => `* ${a.name} (${a.date}) — ${a.note}`),
-    ...certificates
-      .slice(0, 5)
-      .map((c) => `* ${c.title} — ${c.org} (${c.type}${c.date ? `, ${c.date}` : ""})`),
+    ...resumeCertificates.map(
+      (certificate) => `* ${certificate.title} — ${certificateDescription(certificate)}`
+    ),
   ].join("\n");
 
   const downloadTxt = () => {
@@ -85,6 +134,7 @@ export default function ResumeModal({ open, onClose, onCopy }: ResumeModalProps)
       onClick={onClose}
     >
       <div
+        ref={dialogRef}
         className="animate-panel-enter flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-white text-zinc-900 shadow-2xl print-only-sheet"
         onClick={(e) => e.stopPropagation()}
       >
@@ -100,6 +150,7 @@ export default function ResumeModal({ open, onClose, onCopy }: ResumeModalProps)
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <button
+              ref={closeButtonRef}
               type="button"
               onClick={() => onCopy(plainAtsText, "ATS resume text copied")}
               className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-300 bg-white px-3 py-1.5 text-xs font-semibold text-zinc-700 hover:bg-zinc-100"
@@ -163,10 +214,9 @@ export default function ResumeModal({ open, onClose, onCopy }: ResumeModalProps)
               Career Highlights
             </h2>
             <ul className="mt-1.5 list-disc space-y-0.5 pl-4 text-zinc-700">
-              <li>4+ years of independent client delivery across documents, data, presentations, and visual collateral.</li>
-              <li>8.0/10 CGPA in BCA Computer Science at Lovely Professional University.</li>
-              <li>Open Source Connect Global 2026 contributor and OSCC-2026 challenge participant.</li>
-              <li>Google Cloud Arcade labs and completed Alpha DSA with Java curriculum.</li>
+              {careerHighlights.map((highlight) => (
+                <li key={highlight}>{highlight}</li>
+              ))}
             </ul>
           </section>
 
@@ -237,10 +287,10 @@ export default function ResumeModal({ open, onClose, onCopy }: ResumeModalProps)
                   <strong className="text-zinc-900">{a.name}</strong> ({a.date}) — {a.note}
                 </li>
               ))}
-              {certificates.slice(0, 4).map((c) => (
-                <li key={c.title}>
-                  <strong className="text-zinc-900">{c.title}</strong> — {c.org} ({c.type}
-                  {c.certId ? `, ID: ${c.certId}` : ""})
+              {resumeCertificates.map((certificate) => (
+                <li key={certificate.title}>
+                  <strong className="text-zinc-900">{certificate.title}</strong> —{" "}
+                  {certificateDescription(certificate)}
                 </li>
               ))}
             </ul>

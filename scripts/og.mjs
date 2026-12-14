@@ -45,7 +45,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" 
     Lakshya Jadon
   </text>
   <text x="78" y="298" font-family="${SERIF}" font-style="italic" font-size="40" fill="#789c3f">
-    Software Developer · MERN &amp; Java DSA
+    BCA Student · Web Development
   </text>
 
   <text x="78" y="360" font-family="${SANS}" font-size="22" fill="#758176">
@@ -57,11 +57,11 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" 
   <text x="102" y="504" font-family="${MONO}" font-size="13" fill="#46564a">CURRENT CGPA · LPU</text>
 
   <rect x="333" y="418" width="235" height="118" rx="20" fill="#dc684c" fill-opacity="0.1"/>
-  <text x="357" y="468" font-family="${SANS}" font-size="34" font-weight="800" fill="#c45940">4+ Years</text>
-  <text x="357" y="504" font-family="${MONO}" font-size="13" fill="#46564a">CLIENT DELIVERY</text>
+  <text x="357" y="468" font-family="${SANS}" font-size="29" font-weight="800" fill="#c45940">2021–2026</text>
+  <text x="357" y="504" font-family="${MONO}" font-size="13" fill="#46564a">FREELANCE WORK</text>
 
   <rect x="588" y="418" width="534" height="118" rx="20" fill="#e9eddf"/>
-  <text x="614" y="464" font-family="${MONO}" font-size="15" fill="#18231b">MERN STACK · JAVA · C · DSA · GCP · OPEN SOURCE</text>
+  <text x="614" y="464" font-family="${MONO}" font-size="15" fill="#18231b">BCA · WEB DEVELOPMENT · FREELANCE CLIENT WORK</text>
   <text x="614" y="504" font-family="${MONO}" font-size="14" fill="#6468c8">lakshyajadon1104@gmail.com · Aligarh, India</text>
 </svg>`;
 

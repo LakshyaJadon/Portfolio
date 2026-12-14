@@ -24,11 +24,6 @@ export type GithubRepo = {
   updated_at: string;
 };
 
-export type WeatherSignal = {
-  tempC: number;
-  label: string;
-};
-
 const FALLBACK_GH: GithubProfileData = {
   login: profile.githubHandle,
   name: profile.name,
@@ -63,49 +58,11 @@ function writeCache<T>(key: string, data: T) {
   }
 }
 
-function weatherCodeLabel(code: number): string {
-  if (code === 0) return "Clear";
-  if (code <= 3) return "Partly cloudy";
-  if (code <= 48) return "Mist";
-  if (code <= 67) return "Rain";
-  if (code <= 77) return "Snow";
-  if (code <= 82) return "Showers";
-  return "Storm";
-}
-
 export function useLiveSignals() {
   const [github, setGithub] = useState<GithubProfileData>(FALLBACK_GH);
   const [repos, setRepos] = useState<GithubRepo[]>([]);
   const [ghStatus, setGhStatus] = useState<"loading" | "live" | "cached" | "fallback">("loading");
-  const [weather, setWeather] = useState<WeatherSignal | null>(null);
-  const [istTime, setIstTime] = useState<string>("");
-  const [isActiveHours, setIsActiveHours] = useState(true);
 
-  // Live IST clock (no external API needed, zero latency)
-  useEffect(() => {
-    const updateClock = () => {
-      const now = new Date();
-      const formatted = new Intl.DateTimeFormat("en-IN", {
-        timeZone: profile.timezone,
-        hour: "2-digit",
-        minute: "2-digit",
-        hour12: true,
-      }).format(now);
-      const hourStr = new Intl.DateTimeFormat("en-GB", {
-        timeZone: profile.timezone,
-        hour: "2-digit",
-        hour12: false,
-      }).format(now);
-      const hour = Number(hourStr);
-      setIstTime(formatted.toUpperCase());
-      setIsActiveHours(hour >= 8 && hour <= 23);
-    };
-    updateClock();
-    const id = setInterval(updateClock, 30_000);
-    return () => clearInterval(id);
-  }, []);
-
-  // GitHub REST API + Open-Meteo Weather API (zero-key, CORS-enabled, cached)
   useEffect(() => {
     const controller = new AbortController();
 
@@ -142,39 +99,10 @@ export function useLiveSignals() {
       }
     }
 
-    async function loadWeather() {
-      const cached = readCache<WeatherSignal>("lj_weather");
-      if (cached) {
-        setWeather(cached);
-        return;
-      }
-      try {
-        const res = await fetch(
-          `https://api.open-meteo.com/v1/forecast?latitude=${profile.coords.lat}&longitude=${profile.coords.lon}&current=temperature_2m,weather_code`,
-          { signal: controller.signal }
-        );
-        if (!res.ok) return;
-        const json = (await res.json()) as {
-          current?: { temperature_2m?: number; weather_code?: number };
-        };
-        if (typeof json.current?.temperature_2m === "number") {
-          const signal: WeatherSignal = {
-            tempC: Math.round(json.current.temperature_2m),
-            label: weatherCodeLabel(json.current.weather_code ?? 0),
-          };
-          setWeather(signal);
-          writeCache("lj_weather", signal);
-        }
-      } catch {
-        // silent optional signal
-      }
-    }
-
     loadGithub();
-    loadWeather();
 
     return () => controller.abort();
   }, []);
 
-  return { github, repos, ghStatus, weather, istTime, isActiveHours };
+  return { github, repos, ghStatus };
 }

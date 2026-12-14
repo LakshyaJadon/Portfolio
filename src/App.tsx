@@ -24,7 +24,7 @@ export default function App() {
   const [resumeOpen, setResumeOpen] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
   const [activeSignal, setActiveSignal] = useState("about");
-  const { github, repos, ghStatus, weather, istTime, isActiveHours } = useLiveSignals();
+  const { github, repos, ghStatus } = useLiveSignals();
 
   const notify = useCallback((msg: string) => {
     setToast(msg);
@@ -132,9 +132,6 @@ export default function App() {
       <main id="main-content" className="no-print">
         <Hero
           theme={theme}
-          istTime={istTime}
-          isActiveHours={isActiveHours}
-          weather={weather}
           onOpenResume={() => setResumeOpen(true)}
           onCopy={copyText}
           onShare={sharePortfolio}
@@ -144,7 +141,6 @@ export default function App() {
         <Journey />
         <Honors />
         <Contact
-          onCopy={copyText}
           onOpenResume={() => setResumeOpen(true)}
           onShare={sharePortfolio}
         />

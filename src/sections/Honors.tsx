@@ -5,7 +5,6 @@ import {
   Car,
   Cloud,
   Cpu,
-  ExternalLink,
   GitBranch,
   GitPullRequestArrow,
   Globe2,
@@ -15,7 +14,6 @@ import {
   Medal,
   Presentation,
   Search,
-  ShieldCheck,
   Users,
 } from "lucide-react";
 import { Reveal, SectionHeader, SlidingTabs } from "../components/ui";
@@ -77,15 +75,14 @@ export default function Honors() {
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <Reveal>
           <SectionHeader
-            eyebrow="04 · Verified Proof"
-            title="Milestones &"
-            highlight="credentials."
+            eyebrow="04 · Credentials"
+            title="Programs and credentials"
             accent="sage"
-            subtitle="Open-source cohorts, Google Cloud skill labs, coursework completions, and hackathons — filterable for quick verification."
+            subtitle="Programs, course completion, contributions, and participation."
           />
         </Reveal>
 
-        {/* Headline Programs */}
+        {/* Programs and activities */}
         <div className="mt-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {awards.map((a, i) => {
             const { Icon, tone } = awardMeta[i % awardMeta.length];
@@ -241,25 +238,6 @@ export default function Honors() {
                     )}
                   </div>
 
-                  <div className="mt-4 flex items-center justify-between gap-2 border-t border-[var(--border)] pt-3">
-                    {cert.via ? (
-                      <a
-                        href={cert.via.url}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center gap-1.5 font-mono text-[11px] font-medium text-[var(--sage)] hover:underline"
-                      >
-                        <ShieldCheck size={12} />
-                        Issued via {cert.via.label}
-                        <ExternalLink size={11} />
-                      </a>
-                    ) : (
-                      <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[var(--text-muted)]">
-                        <ShieldCheck size={12} className="text-[var(--sage)]" />
-                        Original QR on file
-                      </span>
-                    )}
-                  </div>
                 </TiltCard>
               );
             })}

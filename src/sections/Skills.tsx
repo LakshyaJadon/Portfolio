@@ -34,9 +34,8 @@ export default function Skills() {
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <Reveal>
           <SectionHeader
-            eyebrow="02 · Technical Matrix"
-            title="Tools & languages,"
-            highlight="mapped honestly."
+            eyebrow="02 · Skills"
+            title="Skills"
             accent="iris"
             subtitle="Filter by area — no inflated progress bars, just the stack and competencies I actively build with."
           />

@@ -7,9 +7,8 @@ import {
   Rocket,
   Star,
 } from "lucide-react";
-import { CountUp, GithubIcon, Reveal, SectionHeader } from "../components/ui";
-import TiltCard from "../components/TiltCard";
-import { profile, recruiterStats, summary } from "../data";
+import { GithubIcon, Reveal, SectionHeader } from "../components/ui";
+import { education, profile, summary } from "../data";
 import type { GithubProfileData, GithubRepo } from "../hooks/useLiveSignals";
 
 interface AboutProps {
@@ -23,7 +22,7 @@ const pillars = [
     icon: Rocket,
     title: "Reliable Execution",
     tone: "coral",
-    text: "Four years of freelance client delivery and admin coordination taught me requirement clarity, accuracy, and deadline ownership.",
+    text: "Freelance client work has included spreadsheets, presentations, graphic design, and basic web pages.",
   },
   {
     icon: Compass,
@@ -46,31 +45,31 @@ export default function About({ github, repos, ghStatus }: AboutProps) {
         <Reveal>
           <SectionHeader
             eyebrow="01 · Overview"
-            title="Grounded in fundamentals,"
-            highlight="ready to ship."
+            title="About me"
             accent="sage"
-            subtitle="Clear academic metrics, practical work habits, and live GitHub profile telemetry in one glance."
+            subtitle="A short overview of my studies, freelance work, and public GitHub profile."
           />
         </Reveal>
 
-        {/* Stat Bento Row */}
-        <div className="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4">
-          {recruiterStats.map((s, i) => (
-            <Reveal key={s.label} delay={i * 70}>
-              <TiltCard className="surface-card surface-card-hover rounded-3xl p-5 sm:p-6 h-full">
-                <p
-                  className="font-display text-3xl sm:text-4xl font-bold"
-                  style={{ color: `var(--${s.tone})` }}
-                >
-                  <CountUp target={s.value} decimals={s.decimals} suffix={s.suffix} />
-                </p>
-                <p className="mt-2 text-xs font-semibold uppercase tracking-wider text-[var(--text-primary)]">
-                  {s.label}
-                </p>
-                <p className="mt-1 font-mono text-[11px] text-[var(--text-muted)]">{s.sub}</p>
-              </TiltCard>
-            </Reveal>
-          ))}
+        <div className="mt-10 grid gap-4 sm:grid-cols-2">
+          <Reveal>
+            <div className="surface-card rounded-3xl p-5 sm:p-6">
+              <p className="font-display text-3xl font-bold text-[var(--sage)]">
+                {education.cgpa} <span className="text-sm font-normal text-[var(--text-secondary)]">/ 10</span>
+              </p>
+              <p className="mt-2 text-xs font-semibold uppercase tracking-wider text-[var(--text-primary)]">
+                Current CGPA · LPU BCA
+              </p>
+            </div>
+          </Reveal>
+          <Reveal delay={70}>
+            <div className="surface-card rounded-3xl p-5 sm:p-6">
+              <p className="font-display text-3xl font-bold text-[var(--coral)]">2021–2026</p>
+              <p className="mt-2 text-xs font-semibold uppercase tracking-wider text-[var(--text-primary)]">
+                Freelance client work
+              </p>
+            </div>
+          </Reveal>
         </div>
 
         {/* Summary + Live GitHub API */}
@@ -114,7 +113,7 @@ export default function About({ github, repos, ghStatus }: AboutProps) {
               <div className="flex items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-2 rounded-full bg-[var(--sage-soft)] px-3 py-1 font-mono text-[11px] font-medium text-[var(--sage)]">
                   <span className="h-1.5 w-1.5 rounded-full bg-[var(--sage)]" />
-                  GitHub API · {ghStatus === "live" || ghStatus === "cached" ? "Connected" : "Profile"}
+                  Public GitHub profile · {ghStatus === "live" || ghStatus === "cached" ? "Live" : "Profile"}
                 </span>
                 <GithubIcon size={17} className="text-[var(--text-muted)]" />
               </div>
@@ -131,10 +130,12 @@ export default function About({ github, repos, ghStatus }: AboutProps) {
                   <h3 className="font-display text-lg font-bold text-[var(--text-primary)]">
                     @{github.login}
                   </h3>
-                  <p className="font-mono text-xs text-[var(--text-muted)]">
-                    {github.public_repos} public repo{github.public_repos === 1 ? "" : "s"} ·{" "}
-                    {github.followers} followers
-                  </p>
+                  {(ghStatus === "live" || ghStatus === "cached") && (
+                    <p className="font-mono text-xs text-[var(--text-muted)]">
+                      {github.public_repos} public repo{github.public_repos === 1 ? "" : "s"} ·{" "}
+                      {github.followers} followers
+                    </p>
+                  )}
                 </div>
               </div>
 

@@ -1,34 +1,44 @@
-# Lakshya Jadon — Developer Portfolio
+# Lakshya Jadon | Developer Portfolio
 
-A fast, accessible single-page developer portfolio built with **React 19 + TypeScript + Vite 7 + Tailwind CSS 4**.
+I'm a BCA student building web apps. This portfolio is where you can see my skills, experience, credentials, résumé, and contact links.
 
-The production build bundles the application into a self-contained **`dist/index.html`** for simple static hosting. Live GitHub/weather signals and web fonts use external services when network access is available.
+## Live site
 
-## Highlights
+[lakshyajadon.github.io/Portfolio/](https://lakshyajadon.github.io/Portfolio/)
 
-- **Engineering Signal Lab theme**: Responsive visual system with a section-aware animated backdrop, reduced-motion support, and dark/light themes.
-- **Recruiter-First Portfolio**: Clear executive summary, live availability status, 8.0 CGPA & delivery metrics, filterable skills matrix, and searchable credentials.
-- **Built-in ATS Resume & PDF Export**: Interactive 1-page ATS resume preview (`ResumeModal`) with dedicated `@media print` styling so recruiters can save a clean PDF in one click.
-- **Quick Command Palette (`Ctrl+K` / `⌘K`)**: Keyboard-first navigation, theme toggle, clipboard actions, and direct profile shortcuts.
-- **Live Public APIs with Caching**:
-  - **GitHub REST API** (`api.github.com`) for live profile & repository metrics with `sessionStorage` caching and resilient fallback.
-  - **Open-Meteo API** (`api.open-meteo.com`) for live local weather telemetry in Aligarh alongside a live IST (`Asia/Kolkata`) clock.
-- **Dark & Light Themes**: Pre-hydration theme detection with `localStorage` persistence.
-- **Accessible by Design**: WCAG-conscious contrast in both themes, semantic HTML5 landmarks, keyboard navigation, `aria-live` notifications, and `prefers-reduced-motion` support.
+## What's inside
 
-## Local Development
+- A résumé you can print to PDF or download as text
+- A keyboard quick menu for navigation and common actions (`Ctrl+K` / `Cmd+K`)
+- Filterable skill groups and searchable credentials
+- Direct email, GitHub, and LinkedIn links
 
-```bash
-npm install
-npm run dev      # start Vite dev server
-npm run build    # generate OG preview, type-check, and build dist/
-npm run preview  # preview production build locally
+## Built with
+
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+
+## Run locally
+
+The repository includes an npm lockfile. From the repository root:
+
+```sh
+npm ci
+npm run dev
+npm run build
+npm run preview
 ```
+
+The GitHub Actions workflow uses Node.js 20.
 
 ## Deployment
 
-Push to the `main` branch to run the GitHub Actions workflow in `.github/workflows/deploy.yml`. The workflow builds the site and deploys `dist/` to GitHub Pages. In repository settings, set **Pages → Build and deployment → Source** to **GitHub Actions**.
+The workflow in `.github/workflows/deploy.yml` runs on pushes to `main` and on manual `workflow_dispatch`. It installs dependencies, builds the site, and deploys `dist/` to GitHub Pages. Vite uses a relative asset base so the site works at the `/Portfolio/` path.
 
-## Content Configuration
+## Contact
 
-All resume, experience, education, skills, and credential records are centralized in [`src/data.ts`](src/data.ts).
+- Email: [lakshyajadon1104@gmail.com](mailto:lakshyajadon1104@gmail.com)
+- [GitHub](https://github.com/LakshyaJadon)
+- [LinkedIn](https://www.linkedin.com/in/lakshya-jadon-517597279)

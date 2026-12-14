@@ -32,10 +32,9 @@ export default function Journey() {
         <Reveal>
           <SectionHeader
             eyebrow="03 · Experience & Education"
-            title="Track record &"
-            highlight="academic rigor."
+            title="Experience & education"
             accent="amber"
-            subtitle="Four years of independent client work paired with structured computer science coursework."
+            subtitle="Freelance client work from 2021–2026 alongside my BCA studies."
           />
         </Reveal>
 
